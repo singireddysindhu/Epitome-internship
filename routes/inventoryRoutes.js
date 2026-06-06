@@ -1,18 +1,25 @@
 const express = require('express');
 const router = express.Router();
-const db = require('../config/db');
 
 router.get('/', (req, res) => {
 
-    db.query('SELECT * FROM inventory', (err, results) => {
-
-        if(err){
-            res.status(500).json(err);
-        }else{
-            res.json(results);
+    res.json([
+        {
+            id: 1,
+            product_name: 'Laptop',
+            stock_quantity: 120
+        },
+        {
+            id: 2,
+            product_name: 'Mouse',
+            stock_quantity: 350
+        },
+        {
+            id: 3,
+            product_name: 'Keyboard',
+            stock_quantity: 200
         }
-
-    });
+    ]);
 
 });
 
