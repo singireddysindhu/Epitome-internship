@@ -1,4 +1,12 @@
 {
+  "name": "Epitome-internship",
+  "version": "1.0.0",
+  "description": "ProductTrackPro Management System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "body-parser": "^2.2.2",
