@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Production</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>ProductTrackPro</h2>
+
+    <ul>
+
+        <li onclick="window.location.href='/static/dashboard.html'">
+            Dashboard
+        </li>
+
+        <li onclick="window.location.href='/static/employees.html'">
+            Employees
+        </li>
+
+        <li onclick="window.location.href='/static/production.html'">
+            Production
+        </li>
+
+        <li onclick="window.location.href='/static/inventory.html'">
+            Inventory
+        </li>
+
+        <li onclick="window.location.href='/static/sales.html'">
+            Sales
+        </li>
+
+        <li onclick="window.location.href='/'">
+            Logout
+        </li>
+
+    </ul>
+
+</div>
+
+<div class="main">
+
+    <h1>Production Records</h1>
+
+    <table id="productionTable">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Product Name</th>
+                <th>Units Produced</th>
+            </tr>
+        </thead>
+
+        <tbody></tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+fetch('/production')
+.then(res => res.json())
+.then(data => {
+
+    let tbody =
+    document.querySelector('#productionTable tbody');
+
+    data.forEach(item => {
+
+        tbody.innerHTML += `
+        <tr>
+            <td>${item.id}</td>
+            <td>${item.product_name}</td>
+            <td>${item.units_produced}</td>
+        </tr>
+        `;
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

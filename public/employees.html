@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Employees</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>ProductTrackPro</h2>
+
+    <ul>
+
+        <li onclick="window.location.href='/static/dashboard.html'">
+            Dashboard
+        </li>
+
+        <li onclick="window.location.href='/static/employees.html'">
+            Employees
+        </li>
+
+        <li onclick="window.location.href='/static/production.html'">
+            Production
+        </li>
+
+        <li onclick="window.location.href='/static/inventory.html'">
+            Inventory
+        </li>
+
+        <li onclick="window.location.href='/static/sales.html'">
+            Sales
+        </li>
+
+        <li onclick="window.location.href='/'">
+            Logout
+        </li>
+
+    </ul>
+
+</div>
+
+<div class="main">
+
+    <h1>Employee Management</h1>
+
+    <table id="employeeTable">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+            </tr>
+        </thead>
+
+        <tbody></tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+fetch('/employees')
+.then(res => res.json())
+.then(data => {
+
+    let tbody =
+    document.querySelector('#employeeTable tbody');
+
+    data.forEach(emp => {
+
+        tbody.innerHTML += `
+        <tr>
+            <td>${emp.id}</td>
+            <td>${emp.name}</td>
+            <td>${emp.email}</td>
+            <td>${emp.department}</td>
+        </tr>
+        `;
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
