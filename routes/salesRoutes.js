@@ -1,18 +1,25 @@
 const express = require('express');
 const router = express.Router();
-const db = require('../config/db');
 
 router.get('/', (req, res) => {
 
-    db.query('SELECT * FROM sales', (err, results) => {
-
-        if(err){
-            res.status(500).json(err);
-        }else{
-            res.json(results);
+    res.json([
+        {
+            id: 1,
+            executive_name: 'Ramesh',
+            orders_collected: 150
+        },
+        {
+            id: 2,
+            executive_name: 'Suresh',
+            orders_collected: 220
+        },
+        {
+            id: 3,
+            executive_name: 'Mahesh',
+            orders_collected: 180
         }
-
-    });
+    ]);
 
 });
 
