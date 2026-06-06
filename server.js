@@ -21,7 +21,7 @@ app.get('/', (req, res) => {
 
 // Dashboard
 app.get('/dashboard', (req, res) => {
-    res.sendFile(__dirname + '/public/index.html');
+    res.sendFile(__dirname + '/public/dashboard.html');
 });
 
 // Test Route
@@ -35,6 +35,9 @@ app.use('/production', productionRoutes);
 app.use('/inventory', inventoryRoutes);
 app.use('/sales', salesRoutes);
 
-app.listen(5000, () => {
-    console.log('Server Running on Port 5000');
+// Render Port
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+    console.log(`Server Running on Port ${PORT}`);
 });
